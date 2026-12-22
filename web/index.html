@@ -21,6 +21,7 @@ li.mine{color:var(--hot)}
 #hud{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;padding:var(--u);font-size:calc(var(--u)*1.6);font-variant-numeric:tabular-nums;pointer-events:none}
 button{font:inherit;color:var(--ground);background:var(--ink);border:0;border-radius:.4em;min-width:max(44px,2.6em);min-height:max(44px,2.2em);padding:0 .8em;touch-action:manipulation}
 button:focus-visible{outline:4px solid var(--hot);outline-offset:3px}
+#sound{position:fixed;right:var(--u);bottom:var(--u);pointer-events:auto;color:var(--ink);background:#2b5049}
 #save{background:var(--hot)}
 #letters{display:flex;gap:var(--u)}
 #letters div{display:flex;flex-direction:column;align-items:center;gap:.3em}
@@ -33,6 +34,7 @@ button:focus-visible{outline:4px solid var(--hot);outline-offset:3px}
   <h1 id="title"></h1>
   <p id="hint"></p>
   <ol id="top" aria-label="Top ten scores"></ol>
+  <button id="sound" type="button"></button>
 </section>
 <section id="result" hidden>
   <h2 id="final"></h2>
@@ -41,5 +43,6 @@ button:focus-visible{outline:4px solid var(--hot);outline-offset:3px}
   <button id="save"></button>
 </section>
 <script src="scores.js"></script>
+<script src="sound.js"></script>
 <script src="game.js"></script>
 <script src="shell.js"></script>
