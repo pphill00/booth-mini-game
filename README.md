@@ -1,0 +1,32 @@
+# Booth mini game
+
+A short browser game for a touch screen at a live event. This is the starting shell. The disc-tapping game in it is a stand-in until the final game is chosen.
+
+**Play it:** https://pphill00.github.io/booth-mini-game/
+
+## What works now
+
+- An attract screen plays a demo and shows the top ten.
+- One touch starts a 60-second round.
+- A top-ten player enters three initials. The list stays on the device, with no server.
+- The game returns to the attract screen after 20 seconds with no touch.
+- Staff clear the scores by holding the title on the attract screen for five seconds.
+
+## Run it at a booth
+
+Download the repository and open `web/index.html` in a browser. It needs no internet connection and no build step.
+
+## Change it
+
+- `web/game.js` holds the game. Its members are the whole contract with the shell.
+- `web/shell.js` runs the screens, the clock and touch input.
+- `web/scores.js` holds the top ten and the seeded random numbers.
+- `node test.mjs` checks the scores. Every push to `main` runs it before the page is published.
+
+## How it was made
+
+Claude Code, an AI coding agent, wrote this shell. This section will be updated as the game is built.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

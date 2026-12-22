@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Booth Game</title>
+<style>
+:root{--ink:#fff8ea;--ground:#12302b;--hot:#ffb43a;--u:clamp(16px,3.4vmin,56px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--ground);color:var(--ink);font:600 var(--u)/1.3 "Trebuchet MS",Verdana,sans-serif}
+body{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+section{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--u);padding:var(--u);text-align:center;background:#12302bd9}
+[hidden]{display:none!important}
+#attract{pointer-events:none}#attract h1{pointer-events:auto}
+h1,h2,p,ol{margin:0}
+h1{font-size:calc(var(--u)*3.2);line-height:1.05}
+h2{font-size:calc(var(--u)*2)}
+ol{list-style:none;padding:0;width:min(100%,14em);font-variant-numeric:tabular-nums}
+li{display:flex;justify-content:space-between}
+li.mine{color:var(--hot)}
+#hud{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;padding:var(--u);font-size:calc(var(--u)*1.6);font-variant-numeric:tabular-nums;pointer-events:none}
+button{font:inherit;color:var(--ground);background:var(--ink);border:0;border-radius:.4em;min-width:max(44px,2.6em);min-height:max(44px,2.2em);padding:0 .8em;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--hot);outline-offset:3px}
+#save{background:var(--hot)}
+#letters{display:flex;gap:var(--u)}
+#letters div{display:flex;flex-direction:column;align-items:center;gap:.3em}
+#letters output{font-size:calc(var(--u)*2.4);line-height:1.1}
+@media(max-height:520px){section{gap:8px}h1{font-size:calc(var(--u)*2)}#attract ol{columns:2;width:min(100%,26em);column-gap:2em}}
+</style>
+<canvas id="c"></canvas>
+<div id="hud" hidden><span id="score"></span><span id="time"></span></div>
+<section id="attract">
+  <h1 id="title"></h1>
+  <p id="hint"></p>
+  <ol id="top" aria-label="Top ten scores"></ol>
+</section>
+<section id="result" hidden>
+  <h2 id="final"></h2>
+  <p id="place"></p>
+  <div id="letters"></div>
+  <button id="save"></button>
+</section>
+<script src="scores.js"></script>
+<script src="game.js"></script>
+<script src="shell.js"></script>
