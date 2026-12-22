@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Top ten</title>
+<style>
+:root{--ink:#fff8ea;--ground:#12302b;--hot:#ffb43a;--u:min(6.4vh,7.5vw)}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.4);background:var(--ground);color:var(--ink);font:600 var(--u)/1.2 "Trebuchet MS",Verdana,sans-serif}
+h1,p,ol{margin:0}
+h1{font-size:calc(var(--u)*1.4);line-height:1.1;text-align:center}
+ol{list-style:none;padding:0;width:min(90vw,12em);font-variant-numeric:tabular-nums}
+li{display:flex;justify-content:space-between;padding:0 .3em}
+li.new{color:var(--ground);background:var(--hot)}
+[hidden]{display:none}
+</style>
+<h1 id="title"></h1>
+<p id="empty">No scores yet</p>
+<ol id="top" aria-label="Top ten scores"></ol>
+<script src="scores.js"></script>
+<script src="game.js"></script>
+<script>
+// Second-screen top ten. It only reads the list that the game window saves in the same browser.
+document.getElementById('title').textContent = document.title = Game.title;
+let shown = null, before = [];
+function refresh() {
+  let list = [];
+  try { list = Scores(localStorage).list(); } catch { /* storage blocked: stay empty */ }
+  const now = JSON.stringify(list);
+  if (now === shown) return;
+  const fresh = shown === null ? -1 : added(before, list);
+  document.getElementById('empty').hidden = list.length > 0;
+  document.getElementById('top').replaceChildren(...list.map((e, i) => {
+    const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('span');
+    a.textContent = `${i + 1}. ${e.name}`; b.textContent = e.score; li.append(a, b);
+    if (i === fresh) li.className = 'new';
+    return li;
+  }));
+  shown = now; before = list;
+}
+// Polling, because storage events between two local files are not dependable in every browser.
+refresh(); setInterval(refresh, 1000);
+</script>
